@@ -51,6 +51,10 @@ function openy_node_event_update_9001() {
     'field.field.node.event.field_contact_email',
     'field.field.node.event.field_contact_name',
     'field.field.node.event.field_contact_phone',
+  ]);
+  // The field storages are shipped by openy_node.
+  $config_importer->setDirectory(\Drupal::service('extension.list.module')->getPath('openy_node') . '/config/install');
+  $config_importer->importConfigs([
     'field.storage.node.field_contact_email',
     'field.storage.node.field_contact_name',
     'field.storage.node.field_contact_phone',

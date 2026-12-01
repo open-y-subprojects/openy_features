@@ -15,3 +15,5 @@ dependencies:
   - drupal:taxonomy
   - drupal:telephone
   - openy_er:openy_er
+  - openy_field_custom_hours:openy_field_custom_hours
+  - openy_field_holiday_hours:openy_field_holiday_hours

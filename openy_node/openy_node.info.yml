@@ -19,3 +19,4 @@ dependencies:
   - openy_upgrade_tool:openy_upgrade_tool
   - simple_sitemap:simple_sitemap
   - drupal:diff
+  - drupal:datetime_range
