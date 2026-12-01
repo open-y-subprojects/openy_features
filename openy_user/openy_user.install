@@ -5,6 +5,42 @@
  * Open Y User install file.
  */
 
+use Drupal\Component\Serialization\Yaml;
+
+/**
+ * Implements hook_install().
+ */
+function openy_user_install() {
+  // Core's user module creates these configs with its own defaults (open
+  // registration, no permissions). The distribution values are applied on top
+  // of them: shipping the same configs in config/install makes core refuse the
+  // installation.
+  array_map('_openy_user_apply_override', [
+    'user.settings',
+    'user.role.anonymous',
+    'user.role.authenticated',
+  ]);
+}
+
+/**
+ * Applies the distribution values of a config another module has created.
+ *
+ * @param string $config_name
+ *   The config name, also the file name in config/override.
+ */
+function _openy_user_apply_override(string $config_name) {
+  $path = \Drupal::service('extension.list.module')->getPath('openy_user') . '/config/override/' . $config_name . '.yml';
+  $config = \Drupal::configFactory()->getEditable($config_name);
+  $data = Yaml::decode(file_get_contents($path));
+  // Keep the identity the creating module gave the config.
+  $data += array_intersect_key($config->getRawData(), ['uuid' => TRUE, '_core' => TRUE]);
+  // Tell the upgrade tool this is an Open Y change, not a manual one.
+  global $_openy_config_import_event;
+  $_openy_config_import_event = TRUE;
+  $config->setData($data)->save();
+  $_openy_config_import_event = FALSE;
+}
+
 /**
  * Add Editor and Contributor roles.
  */
@@ -39,6 +75,7 @@ function openy_user_update_8004() {
   $config = \Drupal::service('extension.list.module')->getPath('openy_user');
   $config .= '/config/install/';
   $config_importer->update($config . 'user.role.contributor.yml', 'user.role.contributor', 'permissions');
+  $config = \Drupal::service('extension.list.module')->getPath('openy_user') . '/config/optional/';
   $config_importer->update($config . 'user.role.administrator.yml', 'user.role.administrator', 'permissions');
 }
 
@@ -48,7 +85,7 @@ function openy_user_update_8004() {
 function openy_user_update_8005() {
   $config_importer = \Drupal::service('openy_upgrade_tool.param_updater');
   $config = \Drupal::service('extension.list.module')->getPath('openy_user');
-  $config .= '/config/install/';
+  $config .= '/config/override/';
   $config_importer->update($config . 'user.role.anonymous.yml', 'user.role.anonymous', 'permissions');
   $config_importer->update($config . 'user.role.authenticated.yml', 'user.role.authenticated', 'permissions');
 }
