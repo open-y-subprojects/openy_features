@@ -14,7 +14,7 @@
 
             // set active thumbnail on click.
             $('.carousel-indicators').find(function () {
-                $(this).find('li').click(function () {
+                $(this).find('li').on('click', function () {
                     $('.carousel-indicators .active').removeClass('active');
                     $(this).addClass('active');
                 });

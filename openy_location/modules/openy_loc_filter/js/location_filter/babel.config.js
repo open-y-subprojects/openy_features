@@ -1,14 +1,11 @@
 // babel.config.js
 module.exports = {
   presets: [
+    // No core-js polyfills: the script uses NodeList.forEach, which every
+    // browser of Drupal 11 and 12 has, and 'usage' injected 50 core-js
+    // modules (1.5 KB became 11 KB).
     ['@vue/app', {
-      polyfills: [
-        'es6.promise',
-        'es6.symbol',
-        'es6.array.iterator',
-        'es6.object.assign',
-        'es7.promise.finally'
-      ]
+      useBuiltIns: false
     }]
   ]
 }
