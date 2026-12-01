@@ -1,16 +1,17 @@
 langcode: en
 status: true
-dependencies:
-  module:
-    - video_embed_media
+dependencies: {  }
 id: video
 label: Video
 description: 'Use Video for embedding videos hosted by YouTube, Vimeo, or some other provider.'
-source: video_embed_field
+source: 'oembed:video'
 queue_thumbnail_downloads: false
 new_revision: true
 source_configuration:
   source_field: field_media_video_embed_field
+  thumbnails_directory: 'public://oembed_thumbnails/[date:custom:Y-m]'
+  providers:
+    - YouTube
+    - Vimeo
 field_map:
-  id: field_media_video_id
-  source_name: field_media_source
+  provider_name: field_media_source

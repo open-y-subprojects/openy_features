@@ -8,23 +8,21 @@ dependencies:
     - field.field.media.video.field_media_video_embed_field
     - field.field.media.video.field_media_video_id
     - media.type.video
-  module:
-    - video_embed_field
 id: media.video.default
 targetEntityType: media
 bundle: video
 mode: default
 content:
   field_media_video_embed_field:
-    type: video_embed_field_video
+    type: oembed
     weight: 1
     region: content
     label: hidden
     settings:
-      responsive: true
-      width: 854
-      height: 480
-      autoplay: true
+      max_width: 854
+      max_height: 480
+      loading:
+        attribute: lazy
     third_party_settings: {  }
   name:
     label: hidden
