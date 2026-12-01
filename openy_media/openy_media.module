@@ -28,24 +28,6 @@ function openy_media_preprocess_entity_embed_container(array &$variables) {
 }
 
 /**
- * Implements hook_library_info_alter().
- */
-function openy_media_library_info_alter(&$libraries, $extension) {
-  if ($extension === 'blazy' && function_exists('libraries_get_path')) {
-    $libraries['blazy']['js']['/' . libraries_get_path('blazy') . '/blazy.min.js']['attributes'] = [
-      'defer' => TRUE,
-    ];
-  }
-}
-
-/**
- * Implements hook_blazy_attach_alter().
- */
-function openy_media_blazy_attach_alter(array &$load, array $settings = []) {
-  $load['library'][] = 'openy_media/blazy_ratio';
-}
-
-/**
  * Implements hook_ENTITY_TYPE_presave() for media entities.
  *
  * Fix thumbnail dimensions for video media using video_embed_field.
@@ -80,4 +62,3 @@ function openy_media_media_presave(\Drupal\media\MediaInterface $media) {
     }
   }
 }
-

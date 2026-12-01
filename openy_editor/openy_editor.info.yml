@@ -12,6 +12,4 @@ dependencies:
   - drupal:filter
   - entity_embed:entity_embed
   - token_filter:token_filter
-  - drupal:blazy
   - drupal:media
-  - drupal:slick
