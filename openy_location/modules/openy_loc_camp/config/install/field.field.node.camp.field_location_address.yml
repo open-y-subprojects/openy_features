@@ -37,4 +37,5 @@ settings:
     additionalName: '0'
     familyName: '0'
   langcode_override: ''
+  validate_postal_code: true
 field_type: address

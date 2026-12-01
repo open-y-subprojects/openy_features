@@ -1,0 +1,13 @@
+<?php
+
+/**
+ * @file
+ * Open Y Paragraph Latest News Posts (Camp) install file.
+ */
+
+/**
+ * Moves items_per_page 0 to NULL in the default of the block field.
+ */
+function openy_prgf_news_camp_update_8001(): void {
+  openy_prgf_items_per_page_zero_to_null('field.field.paragraph.latest_news_posts_camp.field_prgf_block');
+}

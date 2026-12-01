@@ -7,3 +7,4 @@ package: Open Y
 dependencies:
   - drupal:system
   - openy_menu:openy_menu
+upgrade_tool_tracked: true

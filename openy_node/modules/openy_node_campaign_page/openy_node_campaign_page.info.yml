@@ -2,7 +2,7 @@ name: Open Y Node Campaign Page
 description: Provides a Campaign Page content type and related configuration.
 type: module
 package: Open Y
-core_version_requirement: ^10 || ^11
+core_version_requirement: ^10 || ^11 || ^12
 dependencies:
   - entity_reference_revisions:entity_reference_revisions
   - drupal:field
@@ -20,3 +20,4 @@ dependencies:
   - scheduler:scheduler
   - drupal:user
 version: 8.x-1.0
+upgrade_tool_tracked: true

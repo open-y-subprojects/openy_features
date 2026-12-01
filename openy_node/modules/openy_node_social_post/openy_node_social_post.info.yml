@@ -5,7 +5,6 @@ core_version_requirement: ^10 || ^11 || ^12
 version: 8.x-1.0
 package: Open Y
 dependencies:
-  - blazy:blazy
   - content_moderation:content_moderation
   - datalayer:datalayer
   - drupal:datetime
@@ -24,3 +23,4 @@ dependencies:
   - drupal:text
   - drupal:user
   - drupal:views
+upgrade_tool_tracked: true

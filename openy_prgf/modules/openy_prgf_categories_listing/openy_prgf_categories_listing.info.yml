@@ -13,3 +13,4 @@ dependencies:
   - plugin:plugin
   - drupal:user
   - drupal:views
+upgrade_tool_tracked: true

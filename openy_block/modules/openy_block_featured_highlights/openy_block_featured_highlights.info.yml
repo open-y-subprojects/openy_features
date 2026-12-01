@@ -17,3 +17,4 @@ dependencies:
   - link_attributes:link_attributes
   - openy_block:openy_block
   - openy_media_image:openy_media_image
+upgrade_tool_tracked: true

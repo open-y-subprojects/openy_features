@@ -1,7 +1,7 @@
 name: Open Y Node Campaign
 description: Provides a Campaign content type and related configuration.
 type: module
-core_version_requirement: ^10 || ^11
+core_version_requirement: ^10 || ^11 || ^12
 package: Open Y
 dependencies:
   - better_exposed_filters:better_exposed_filters
@@ -15,7 +15,6 @@ dependencies:
   - field_group:field_group
   - drupal:file
   - drupal:image
-  #- jquery_colorpicker:jquery_colorpicker
   - drupal:menu_ui
   - drupal:node
   - openy_campaign:openy_campaign
@@ -44,3 +43,4 @@ dependencies:
   - views_data_export:views_data_export
   - views_field_formatter:views_field_formatter
 version: 8.x-1.0
+upgrade_tool_tracked: true

@@ -10,3 +10,4 @@ dependencies:
   - inline_entity_form:inline_entity_form
   - openy_block_menu:openy_block_menu
   - paragraphs:paragraphs
+upgrade_tool_tracked: true

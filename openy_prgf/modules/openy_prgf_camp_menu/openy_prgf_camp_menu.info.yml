@@ -10,3 +10,4 @@ dependencies:
   - paragraphs:paragraphs
   - plugin:plugin
   - openy_loc_camp:openy_loc_camp
+upgrade_tool_tracked: true

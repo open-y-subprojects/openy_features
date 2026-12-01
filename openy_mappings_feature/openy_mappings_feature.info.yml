@@ -1,7 +1,7 @@
 name: 'Open Y Mappings Feature'
 description: 'Configs for all sorts of mappings used in integrations and sync.'
 type: module
-core_version_requirement: ^10 || ^11
+core_version_requirement: ^10 || ^11 || ^12
 dependencies:
   - datalayer:datalayer
   - drupal:field
@@ -13,3 +13,4 @@ dependencies:
   - drupal:views
   - openy_er:openy_er
 version: 8.x-1.0
+upgrade_tool_tracked: true

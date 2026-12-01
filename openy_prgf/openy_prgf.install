@@ -117,3 +117,31 @@ function openy_prgf_update_8009() {
     'fields_allow_only_paragraphs_taxonomy'
   );
 }
+
+/**
+ * Delete the group_schedules paragraphs and bundle of the removed module.
+ *
+ * The module openy_prgf_group_schedules is gone from this package (a stub
+ * replaces it and uninstalls itself). Its hook_uninstall() used to delete the
+ * paragraphs and the bundle, but that code is not there any more, and the
+ * bundle config does not depend on the module, so both would stay on a site
+ * that had the module enabled. Update hooks run before the post update that
+ * uninstalls the stub, while the plugin module that the bundle field needs is
+ * still enabled.
+ */
+function openy_prgf_update_8010() {
+  $entity_type_manager = \Drupal::entityTypeManager();
+  $paragraph_storage = $entity_type_manager->getStorage('paragraph');
+  $ids = $paragraph_storage->getQuery()
+    ->condition('type', 'group_schedules')
+    ->accessCheck(FALSE)
+    ->execute();
+  if ($ids) {
+    $paragraph_storage->delete($paragraph_storage->loadMultiple($ids));
+  }
+  $paragraphs_type = $entity_type_manager->getStorage('paragraphs_type')
+    ->load('group_schedules');
+  if ($paragraphs_type) {
+    $paragraphs_type->delete();
+  }
+}

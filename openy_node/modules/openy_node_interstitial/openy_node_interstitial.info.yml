@@ -1,7 +1,7 @@
 name: Open Y Node Interstitial Page
 description: Provides an Interstitial Page content type and related configuration. Content type for Interstitial Content Block settings and content
 type: module
-core_version_requirement: ^10 || ^11
+core_version_requirement: ^10 || ^11 || ^12
 package: Open Y
 dependencies:
   - datalayer:datalayer
@@ -16,3 +16,4 @@ dependencies:
   - drupal:text
   - drupal:user
 version: 8.x-1.0
+upgrade_tool_tracked: true

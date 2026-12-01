@@ -63,7 +63,7 @@ function openy_editor_update_8004() {
   }
   $active_config->set('settings', $settings);
   $active_config->set('settings.plugins', $active_config->get('settings.plugins'));
-  $active_config->save(TRUE);
+  $active_config->save();
 }
 
 /**
@@ -126,7 +126,7 @@ function openy_editor_update_91001() {
   $enabled_plugins = $active_config->get('settings.plugins');
   $enabled_plugins['ckeditor5_paste_filter_pasteFilter'] = $default_plugin_settings;
   $active_config->set('settings.plugins', $enabled_plugins);
-  $active_config->save(TRUE);
+  $active_config->save();
 }
 
 /**
@@ -157,7 +157,7 @@ function openy_editor_update_91002() {
 
   $settings['plugins']['ckeditor5_style'] = $default_plugin_settings;
   $active_config->set('settings', $settings);
-  $active_config->save(TRUE);
+  $active_config->save();
 }
 
 /**
@@ -177,4 +177,44 @@ function openy_editor_update_91004() {
     'editor.editor.full_html',
     'filter.format.full_html'
   ]);
+}
+
+/**
+ * Remove the blazy and slick text filters from every text format.
+ *
+ * The modules are uninstalled in post updates, which run after this one.
+ * Uninstalling a module that a text format depends on can delete the format,
+ * so the filters and the module dependencies go first.
+ */
+function openy_editor_update_91005(): string {
+  $changed = [];
+  foreach (\Drupal::configFactory()->listAll('filter.format.') as $name) {
+    if (_openy_editor_remove_blazy_slick_filters($name)) {
+      $changed[] = $name;
+    }
+  }
+  return $changed ? 'Removed the blazy and slick filters from: ' . implode(', ', $changed) . '.' : 'No text format uses the blazy or slick filters.';
+}
+
+/**
+ * Removes the blazy and slick filters and dependencies from one text format.
+ *
+ * @param string $name
+ *   The full name of the filter format config.
+ *
+ * @return bool
+ *   TRUE when the config was changed.
+ */
+function _openy_editor_remove_blazy_slick_filters(string $name): bool {
+  $config = \Drupal::configFactory()->getEditable($name);
+  $filters = $config->get('filters') ?? [];
+  $modules = $config->get('dependencies.module') ?? [];
+  $removed = ['blazy', 'slick'];
+  $kept_filters = array_filter($filters, static fn (array $filter): bool => !in_array($filter['provider'] ?? '', $removed, TRUE));
+  $kept_modules = array_values(array_diff($modules, $removed));
+  if (count($kept_filters) === count($filters) && $kept_modules === $modules) {
+    return FALSE;
+  }
+  $config->set('filters', $kept_filters)->set('dependencies.module', $kept_modules)->save();
+  return TRUE;
 }

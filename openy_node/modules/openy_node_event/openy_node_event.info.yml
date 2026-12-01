@@ -27,3 +27,4 @@ dependencies:
   - drupal:user
   - openy_er:openy_er
   - openy_system:openy_system
+upgrade_tool_tracked: true

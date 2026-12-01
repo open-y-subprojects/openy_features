@@ -9,3 +9,4 @@ dependencies:
   - openy_prgf:openy_prgf
   - paragraphs:paragraphs
   - drupal:text
+upgrade_tool_tracked: true

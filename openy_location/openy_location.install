@@ -42,3 +42,17 @@ function openy_location_update_8002() {
     );
   }
 }
+
+/**
+ * Install the field type modules the shared branch hours storages need.
+ */
+function openy_location_update_8003() {
+  $module_handler = \Drupal::moduleHandler();
+  $missing = array_filter(
+    ['openy_field_custom_hours', 'openy_field_holiday_hours'],
+    fn (string $module) => !$module_handler->moduleExists($module)
+  );
+  if ($missing) {
+    \Drupal::service('module_installer')->install($missing);
+  }
+}

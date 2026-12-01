@@ -10,3 +10,4 @@ dependencies:
   - paragraphs:paragraphs
   - plugin:plugin
   - openy_session_instance:openy_session_instance
+upgrade_tool_tracked: true

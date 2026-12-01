@@ -14,3 +14,4 @@ dependencies:
   - drupal:taxonomy
   - drupal:text
   - openy_taxonomy:openy_taxonomy
+upgrade_tool_tracked: true

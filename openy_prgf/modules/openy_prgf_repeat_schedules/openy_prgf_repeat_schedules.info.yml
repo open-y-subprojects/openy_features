@@ -21,3 +21,4 @@ dependencies:
   - paragraphs:paragraphs
   - plugin:plugin
 core_incompatible: false
+upgrade_tool_tracked: true

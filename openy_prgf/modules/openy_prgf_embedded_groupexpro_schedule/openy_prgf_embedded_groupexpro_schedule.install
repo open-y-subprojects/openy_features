@@ -32,12 +32,14 @@ function openy_prgf_embedded_groupexpro_schedule_update_8001() {
 }
 
 /**
- * Enable openy_gxp if not enabled.
+ * Do nothing: this update used to enable openy_gxp.
+ *
+ * The openy_gxp module is no longer a package that a site can install. It is
+ * only a stub of ycloudyusa/useless_machines that uninstalls itself, and that
+ * package conflicts with drupal/openy_gxp. The module of this paragraph does
+ * not depend on openy_gxp, so enabling it here would only install a stub that
+ * removes itself. The function stays, empty, so that the schema version
+ * number of this module does not go back.
  */
 function openy_prgf_embedded_groupexpro_schedule_update_8002() {
-  $module_handler = \Drupal::moduleHandler();
-  if ($module_handler->moduleExists('openy_gxp')) {
-    return;
-  }
-  \Drupal::service('module_installer')->install(['openy_gxp'], FALSE);
 }

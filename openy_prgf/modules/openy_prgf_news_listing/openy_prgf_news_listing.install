@@ -6,6 +6,13 @@
  */
 
 /**
+ * Moves items_per_page 0 to NULL in the default of the block field.
+ */
+function openy_prgf_news_listing_update_8002(): void {
+  openy_prgf_items_per_page_zero_to_null('field.field.paragraph.news_posts_listing.field_prgf_block');
+}
+
+/**
  * Update feature configs.
  */
 function openy_prgf_news_listing_update_8001() {

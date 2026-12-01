@@ -17,3 +17,4 @@ dependencies:
   - plugin:plugin
   - openy_ckeditor
 core_incompatible: false
+upgrade_tool_tracked: true

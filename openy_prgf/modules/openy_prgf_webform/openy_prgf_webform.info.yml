@@ -9,3 +9,4 @@ dependencies:
   - drupal:field
   - paragraphs:paragraphs
   - webform:webform
+upgrade_tool_tracked: true

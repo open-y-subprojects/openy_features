@@ -10,3 +10,4 @@ dependencies:
   - drupal:taxonomy
   - drupal:views
   - openy_upgrade_tool:openy_upgrade_tool
+upgrade_tool_tracked: true

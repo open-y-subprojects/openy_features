@@ -12,3 +12,4 @@ dependencies:
   - drupal:user
   - drupal:views
   - openy_map:openy_map
+upgrade_tool_tracked: true

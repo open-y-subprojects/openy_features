@@ -6,6 +6,13 @@
  */
 
 /**
+ * Moves items_per_page 0 to NULL in the default of the block field.
+ */
+function openy_prgf_classes_listing_update_8007(): void {
+  openy_prgf_items_per_page_zero_to_null('field.field.paragraph.classes_listing.field_prgf_block');
+}
+
+/**
  * Update classes listing view.
  */
 function openy_prgf_classes_listing_update_8001() {

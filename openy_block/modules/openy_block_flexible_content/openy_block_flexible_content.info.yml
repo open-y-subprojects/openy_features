@@ -10,3 +10,4 @@ dependencies:
   - drupal:language
   - drupal:node
   - openy_er:openy_er
+upgrade_tool_tracked: true
