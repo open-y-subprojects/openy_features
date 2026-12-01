@@ -1,0 +1,27 @@
+<?php
+
+/**
+ * @file
+ * Open Y Data Layer install file.
+ */
+
+use Drupal\Component\Serialization\Yaml;
+
+/**
+ * Implements hook_install().
+ */
+function openy_datalayer_install() {
+  // The datalayer module creates datalayer.settings with its own defaults.
+  // The distribution values are applied on top of them: shipping the same
+  // config in config/install makes core refuse the installation.
+  $path = \Drupal::service('extension.list.module')->getPath('openy_datalayer') . '/config/override/datalayer.settings.yml';
+  $config = \Drupal::configFactory()->getEditable('datalayer.settings');
+  $data = Yaml::decode(file_get_contents($path));
+  // Keep the identity the datalayer module gave the config.
+  $data += array_intersect_key($config->getRawData(), ['_core' => TRUE]);
+  // Tell the upgrade tool this is an Open Y change, not a manual one.
+  global $_openy_config_import_event;
+  $_openy_config_import_event = TRUE;
+  $config->setData($data)->save();
+  $_openy_config_import_event = FALSE;
+}
