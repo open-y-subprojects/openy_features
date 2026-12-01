@@ -5,17 +5,55 @@
  * Open Y Node Social Post install file.
  */
 
+/**
+ * Moves items_per_page 0 to NULL in the default of the social list block field.
+ *
+ * Core's block settings schema takes NULL for "the view's own number"; 0
+ * behaves the same.
+ */
+function openy_node_social_post_update_8006(): void {
+  $config = \Drupal::configFactory()->getEditable('field.field.paragraph.social_list.field_prgrf_sl_block');
+  $key = 'default_value.0.plugin_configuration.items_per_page';
+  if ($config->isNew() || $config->get($key) !== 0) {
+    return;
+  }
+  $config->set($key, NULL)->save();
+}
+
+use Drupal\Component\Serialization\Yaml;
+
 function openy_node_social_post_install() {
-  $config_dir = \Drupal::service('extension.list.module')->getPath('openy_node_social_post') . '/config/install/';
-  // Import configurations using upgrade tool to avoid Upgrade tool conflicts.
-  $config_importer = \Drupal::service('openy_upgrade_tool.importer');
-  $config_importer->setDirectory($config_dir);
-  $config_importer->importConfigs([
-    'views.view.social_posts',
-    'core.entity_view_display.node.social_post.teaser',
-    'core.entity_view_display.node.social_post.default',
-    'core.entity_view_display.node.social_post.default',
-  ]);
+  // The social_feed_fetcher module creates the social post content type with
+  // its own defaults. The distribution values are applied on top of them:
+  // shipping the same configs in config/install makes core refuse the
+  // installation.
+  $path = \Drupal::service('extension.list.module')->getPath('openy_node_social_post') . '/config/override/';
+  array_map('_openy_node_social_post_apply_override', glob($path . '*.yml'));
+}
+
+/**
+ * Applies the distribution values of a config another module has created.
+ *
+ * @param string $file
+ *   The path of a file in config/override, named after the config.
+ */
+function _openy_node_social_post_apply_override(string $file) {
+  $name = basename($file, '.yml');
+  $data = Yaml::decode(file_get_contents($file));
+  // Config entities go through their storage, so dependencies and field
+  // settings are calculated the way they are when the configs are edited.
+  $entity = \Drupal::service('config.manager')->loadConfigEntityByName($name);
+  // Tell the upgrade tool this is an Open Y change, not a manual one.
+  global $_openy_config_import_event;
+  $_openy_config_import_event = TRUE;
+  if ($entity) {
+    \Drupal::entityTypeManager()->getStorage($entity->getEntityTypeId())->updateFromStorageRecord($entity, $data);
+    $entity->save();
+  }
+  else {
+    \Drupal::configFactory()->getEditable($name)->setData($data)->save();
+  }
+  $_openy_config_import_event = FALSE;
 }
 
 /**
@@ -44,7 +82,7 @@ function openy_node_social_post_update_8001() {
  * Update Open Y Node Social Post feature to use link attributes widget.
  */
 function openy_node_social_post_update_8002() {
-  $config_dir = \Drupal::service('extension.list.module')->getPath('openy_node_social_post') . '/config/install/';
+  $config_dir = \Drupal::service('extension.list.module')->getPath('openy_node_social_post') . '/config/override/';
   // Update multiple configurations.
   $configs = [
     'core.entity_form_display.node.social_post.default' => [
