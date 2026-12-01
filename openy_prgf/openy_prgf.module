@@ -9,6 +9,26 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\Element;
 
 /**
+ * Moves a stored views block items_per_page of 0 to NULL in a field default.
+ *
+ * Core's block settings schema takes NULL for "the view's own number"; the
+ * paragraph block fields shipped 0, which behaves the same. Update hooks of
+ * the paragraph modules call this with the full name of their field config.
+ *
+ * @param string $field_config_name
+ *   The full config name, for example
+ *   'field.field.paragraph.latest_blog_posts.field_prgf_block'.
+ */
+function openy_prgf_items_per_page_zero_to_null(string $field_config_name): void {
+  $config = \Drupal::configFactory()->getEditable($field_config_name);
+  $key = 'default_value.0.plugin_configuration.items_per_page';
+  if ($config->isNew() || $config->get($key) !== 0) {
+    return;
+  }
+  $config->set($key, NULL)->save();
+}
+
+/**
  * Implements hook_form_alter().
  */
 function openy_prgf_form_alter(&$form, FormStateInterface $form_state, $form_id) {

@@ -6,6 +6,13 @@
  */
 
 /**
+ * Moves items_per_page 0 to NULL in the default of the block field.
+ */
+function openy_prgf_event_latest_update_8003(): void {
+  openy_prgf_items_per_page_zero_to_null('field.field.paragraph.upcoming_events.field_prgf_block');
+}
+
+/**
  * Update view latest event posts configs.
  */
 function openy_prgf_event_latest_update_8001() {
