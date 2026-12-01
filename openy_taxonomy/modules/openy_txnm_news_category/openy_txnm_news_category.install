@@ -12,7 +12,7 @@ function openy_txnm_news_category_update_8001() {
   $config_name = 'field.field.taxonomy_term.news_category.field_taxonomy_content';
   $config_importer = \Drupal::service('openy_upgrade_tool.param_updater');
   $config = \Drupal::service('extension.list.module')->getPath('openy_txnm_news_category');
-  $config .= '/config/install/';
+  $config .= '/config/optional/';
   $config .= $config_name . '.yml';
   $config_importer->update(
     $config,

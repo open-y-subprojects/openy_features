@@ -14,3 +14,4 @@ dependencies:
   - paragraphs:paragraphs
   - plugin:plugin
   - drupal:text
+upgrade_tool_tracked: true

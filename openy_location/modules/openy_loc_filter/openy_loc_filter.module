@@ -80,17 +80,20 @@ function openy_loc_filter_query_data_wrapper_locations_alter(AlterableInterface 
     ->get('locations');
   // We always have this value in options, so let's remove it.
   unset($allowed_locations['All']);
+  // The settings form saves each selected node id as key and value.
+  $nids = array_values($allowed_locations ?? []);
   // If no one locations are selected we decide that all locations are selected.
-  if (empty($allowed_locations)) {
-    $allowed_locations = \Drupal::entityQuery('node')
+  if (empty($nids)) {
+    // The query result is keyed by revision id: the node ids are its values.
+    $nids = array_values(\Drupal::entityQuery('node')
       ->accessCheck(FALSE)
       ->condition('type', ['branch', 'camp'], 'IN')
       ->condition('status', NodeInterface::PUBLISHED)
-      ->execute();
+      ->execute());
   }
   // This check in case we don't have any published locations.
-  if (!empty($allowed_locations)) {
-    $query->condition('node_field_data.nid', array_keys($allowed_locations), 'IN');
+  if (!empty($nids)) {
+    $query->condition('node_field_data.nid', $nids, 'IN');
   }
 }
 

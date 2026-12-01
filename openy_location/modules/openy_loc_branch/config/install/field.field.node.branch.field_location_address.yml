@@ -26,6 +26,7 @@ settings:
     CA: CA
     US: US
   langcode_override: ''
+  validate_postal_code: true
   field_overrides:
     givenName:
       override: hidden

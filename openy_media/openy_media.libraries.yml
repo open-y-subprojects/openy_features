@@ -1,9 +1,3 @@
-blazy_ratio:
-  version: 0.1
-  css:
-    theme:
-      css/blazy.ratio.css: {}
-
 hybrid_autocomplete:
   js:
     js/hybrid-autocomplete.js: {}

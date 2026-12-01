@@ -10,3 +10,4 @@ dependencies:
   - openy_node_blog:openy_node_blog
   - openy_prgf:openy_prgf
   - paragraphs:paragraphs
+upgrade_tool_tracked: true

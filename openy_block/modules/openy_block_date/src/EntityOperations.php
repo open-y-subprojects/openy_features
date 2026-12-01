@@ -97,17 +97,17 @@ class EntityOperations implements ContainerInjectionInterface {
     ];
 
     foreach ($elements as $element) {
-      hide($build[$element]);
+      $build[$element]['#printed'] = TRUE;
     }
 
     if ($requestTime < $dates['field_start_date']['timestamp']) {
-      show($build['field_content_date_before']);
+      $build['field_content_date_before']['#printed'] = FALSE;
     }
     elseif ($requestTime >= $dates['field_start_date']['timestamp'] && $requestTime < $dates['field_end_date']['timestamp']) {
-      show($build['field_content_date_between']);
+      $build['field_content_date_between']['#printed'] = FALSE;
     }
     elseif ($requestTime >= $dates['field_end_date']['timestamp']) {
-      show($build['field_content_date_end']);
+      $build['field_content_date_end']['#printed'] = FALSE;
     }
 
     return $build;

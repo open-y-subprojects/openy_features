@@ -5,6 +5,14 @@
  * Contains install and update routines.
  */
 
+use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Config\Entity\ConfigEntityInterface;
+use Drupal\Core\Entity\Entity\EntityFormDisplay;
+use Drupal\Core\Entity\Entity\EntityViewDisplay;
+use Drupal\Core\Utility\UpdateException;
+use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
+use Drupal\media\Entity\MediaType;
 use Drupal\openy_media\EmbedButtonIconHelper;
 
 /**
@@ -216,5 +224,241 @@ function openy_media_video_update_10001() {
   if ($display) {
     $display->calculateDependencies();
     $display->save();
+  }
+}
+
+/**
+ * Move video media from video_embed_field to the core oEmbed video source.
+ *
+ * Converts the media types, the source field, and the form and view displays
+ * the way the vem_migrate_oembed module of video_embed_field does, working on
+ * raw configuration and the database only: the package code is gone from the
+ * site that runs this update, so none of its plugins can be loaded. No config
+ * entity is loaded either: that would load every field, including those of the
+ * type text_with_summary, which openy_update_11004() installs only after this
+ * update. Update 10003 recalculates the dependencies. The stored URLs stay as
+ * they are. The module stubs of useless_machines then uninstall the
+ * video_embed_* modules in their post updates.
+ */
+function openy_media_video_update_10002() {
+  $config_factory = \Drupal::configFactory();
+  openy_media_video_10002_check_other_entity_types($config_factory);
+  openy_media_video_10002_media_types($config_factory);
+  openy_media_video_10002_field_storages($config_factory);
+  openy_media_video_10002_fields($config_factory);
+  openy_media_video_10002_view_displays($config_factory);
+  openy_media_video_10002_form_displays($config_factory);
+}
+
+/**
+ * Refuses to run while fields of the old type exist outside media.
+ *
+ * Only media fields are converted. Another entity type that still holds a field
+ * of the removed type could not be loaded afterwards.
+ */
+function openy_media_video_10002_check_other_entity_types(ConfigFactoryInterface $config_factory): void {
+  $found = [];
+  foreach ($config_factory->listAll('field.storage.') as $name) {
+    $storage = $config_factory->get($name);
+    if ($storage->get('type') === 'video_embed_field' && $storage->get('entity_type') !== 'media') {
+      $found[] = $name;
+    }
+  }
+  if ($found) {
+    throw new UpdateException('Fields of the removed video_embed_field type exist outside media and must be converted first: ' . implode(', ', $found));
+  }
+}
+
+/**
+ * Switches the media types of the old source to the oEmbed video source.
+ */
+function openy_media_video_10002_media_types(ConfigFactoryInterface $config_factory): void {
+  foreach ($config_factory->listAll('media.type.') as $name) {
+    $media_type = $config_factory->getEditable($name);
+    if ($media_type->get('source') !== 'video_embed_field') {
+      continue;
+    }
+    $media_type->set('source', 'oembed:video');
+    $media_type->set('source_configuration.thumbnails_directory', 'public://oembed_thumbnails');
+    $media_type->set('field_map', openy_media_video_10002_field_map($media_type->get('field_map') ?? []));
+    $media_type->save();
+  }
+}
+
+/**
+ * Maps the metadata attributes of the old source to those of oEmbed.
+ *
+ * The old source name is the provider name in oEmbed; the video id has no
+ * counterpart, so the field keeps what is stored and is no longer filled.
+ */
+function openy_media_video_10002_field_map(array $field_map): array {
+  unset($field_map['id']);
+  if (isset($field_map['source_name'])) {
+    $field_map['provider_name'] = $field_map['source_name'];
+    unset($field_map['source_name']);
+  }
+  return $field_map;
+}
+
+/**
+ * Turns the video_embed_field storages of media into string storages.
+ */
+function openy_media_video_10002_field_storages(ConfigFactoryInterface $config_factory): void {
+  $definitions = \Drupal::service('entity.last_installed_schema.repository')->getLastInstalledFieldStorageDefinitions('media');
+  foreach ($config_factory->listAll('field.storage.media.') as $name) {
+    $storage = $config_factory->getEditable($name);
+    if ($storage->get('type') !== 'video_embed_field') {
+      continue;
+    }
+    $field_name = $storage->get('field_name');
+    openy_media_video_10002_last_installed_definition($definitions[$field_name]);
+    $storage->set('type', 'string');
+    $storage->set('module', 'core');
+    $storage->set('settings', openy_media_video_10002_string_settings());
+    $storage->save();
+  }
+}
+
+/**
+ * Settings of the string field that keeps the old column as it is.
+ *
+ * The old column is a varchar of 256 characters; a string field of that length
+ * needs no schema change and cuts no stored URL.
+ */
+function openy_media_video_10002_string_settings(): array {
+  return [
+    'max_length' => 256,
+    'is_ascii' => FALSE,
+    'case_sensitive' => FALSE,
+  ];
+}
+
+/**
+ * Records the string storage as the last installed definition of a field.
+ */
+function openy_media_video_10002_last_installed_definition(FieldStorageConfig $definition): void {
+  $definition->set('type', 'string');
+  $definition->set('module', 'core');
+  $definition->set('settings', openy_media_video_10002_string_settings());
+  \Drupal::service('entity.last_installed_schema.repository')->setLastInstalledFieldStorageDefinition($definition);
+  \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
+}
+
+/**
+ * Turns the video_embed_field fields of media into string fields.
+ */
+function openy_media_video_10002_fields(ConfigFactoryInterface $config_factory): void {
+  foreach ($config_factory->listAll('field.field.media.') as $name) {
+    $field = $config_factory->getEditable($name);
+    if ($field->get('field_type') !== 'video_embed_field') {
+      continue;
+    }
+    $field->set('field_type', 'string');
+    $field->set('settings', []);
+    $field->save();
+  }
+}
+
+/**
+ * Switches the video formatter of the media view displays to oEmbed.
+ *
+ * The autoplay and responsive options have no counterpart and are dropped.
+ */
+function openy_media_video_10002_view_displays(ConfigFactoryInterface $config_factory): void {
+  foreach ($config_factory->listAll('core.entity_view_display.media.') as $name) {
+    $display = $config_factory->getEditable($name);
+    $changed = FALSE;
+    foreach (array_keys($display->get('content') ?? []) as $field) {
+      if ($display->get("content.$field.type") !== 'video_embed_field_video') {
+        continue;
+      }
+      $settings = $display->get("content.$field.settings");
+      $display->set("content.$field.type", 'oembed');
+      $display->set("content.$field.settings", [
+        'max_width' => $settings['width'] ?? 0,
+        'max_height' => $settings['height'] ?? 0,
+        'loading' => ['attribute' => 'lazy'],
+      ]);
+      $changed = TRUE;
+    }
+    if ($changed) {
+      $display->save();
+    }
+  }
+}
+
+/**
+ * Switches the video widget of the media form displays to oEmbed.
+ */
+function openy_media_video_10002_form_displays(ConfigFactoryInterface $config_factory): void {
+  foreach ($config_factory->listAll('core.entity_form_display.media.') as $name) {
+    $display = $config_factory->getEditable($name);
+    $changed = FALSE;
+    foreach (array_keys($display->get('content') ?? []) as $field) {
+      if ($display->get("content.$field.type") !== 'video_embed_field_textfield') {
+        continue;
+      }
+      $display->set("content.$field.type", 'oembed_textfield');
+      $display->set("content.$field.settings", ['size' => 60, 'placeholder' => '']);
+      $changed = TRUE;
+    }
+    if ($changed) {
+      $display->save();
+    }
+  }
+}
+
+/**
+ * Recalculates the dependencies of the converted video media configuration.
+ *
+ * Update 10002 changes the raw configuration only, because config entities
+ * cannot be loaded before openy_update_11004() installs text_with_summary.
+ */
+function openy_media_video_update_10003() {
+  foreach (MediaType::loadMultiple() as $media_type) {
+    if ($media_type->get('source') === 'oembed:video') {
+      array_map('openy_media_video_10003_refresh_dependencies', openy_media_video_10003_entities($media_type));
+    }
+  }
+}
+
+/**
+ * Lists the config entities of one media type that hold its video field.
+ *
+ * @param \Drupal\media\Entity\MediaType $media_type
+ *   The media type.
+ *
+ * @return \Drupal\Core\Config\Entity\ConfigEntityInterface[]
+ *   The media type, its field storages and fields, and its displays.
+ */
+function openy_media_video_10003_entities(MediaType $media_type): array {
+  $bundle = $media_type->id();
+  $entities = [$media_type];
+  foreach (FieldConfig::loadMultiple() as $field) {
+    if ($field->getTargetEntityTypeId() === 'media' && $field->getTargetBundle() === $bundle) {
+      $entities[] = FieldStorageConfig::loadByName('media', $field->getName());
+      $entities[] = $field;
+    }
+  }
+  foreach ([EntityViewDisplay::class, EntityFormDisplay::class] as $class) {
+    foreach ($class::loadMultiple() as $display) {
+      if ($display->getTargetEntityTypeId() === 'media' && $display->getTargetBundle() === $bundle) {
+        $entities[] = $display;
+      }
+    }
+  }
+  return $entities;
+}
+
+/**
+ * Saves a config entity when its calculated dependencies differ.
+ *
+ * @param \Drupal\Core\Config\Entity\ConfigEntityInterface $entity
+ *   The entity.
+ */
+function openy_media_video_10003_refresh_dependencies(ConfigEntityInterface $entity): void {
+  $before = $entity->getDependencies();
+  if ($entity->calculateDependencies()->getDependencies() !== $before) {
+    $entity->save();
   }
 }

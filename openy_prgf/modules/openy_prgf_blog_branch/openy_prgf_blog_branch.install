@@ -6,6 +6,13 @@
  */
 
 /**
+ * Moves items_per_page 0 to NULL in the default of the block field.
+ */
+function openy_prgf_blog_branch_update_8003(): void {
+  openy_prgf_items_per_page_zero_to_null('field.field.paragraph.latest_blog_posts_branch.field_prgf_block');
+}
+
+/**
  * Update Paragraph Latest Blog Posts (Branch) field_prgf_block.
  */
 function openy_prgf_blog_branch_update_8001() {

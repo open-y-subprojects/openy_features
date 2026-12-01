@@ -2,18 +2,19 @@
 
 namespace Drupal\openy_user\Plugin\ConfigEventIgnore;
 
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\openy_upgrade_tool\Attribute\ConfigEventIgnore;
 use Drupal\openy_upgrade_tool\ConfigEventIgnoreBase;
 
 /**
  * Provides config event ignore rules for role config type.
- *
- * @ConfigEventIgnore(
- *   id="roles_ignore",
- *   label = @Translation("Roles"),
- *   type="user_role",
- *   weight=0
- * )
  */
+#[ConfigEventIgnore(
+  id: 'roles_ignore',
+  label: new TranslatableMarkup('Roles'),
+  type: 'user_role',
+  weight: 0,
+)]
 class Role extends ConfigEventIgnoreBase {
 
   /**

@@ -23,7 +23,7 @@ default_value:
       provider: views
       label_display: '0'
       views_label: ''
-      items_per_page: none
+      items_per_page: null
     plugin_configuration_schema_id: 'block.settings.views_block:latest_event_posts-upcoming_events_block'
 default_value_callback: ''
 settings: {  }

@@ -9,7 +9,7 @@
  * Add Taxonomy content field.
  */
 function openy_txnm_blog_category_update_8001() {
-  $config_dir = \Drupal::service('extension.list.module')->getPath('openy_txnm_blog_category') . '/config/install';
+  $config_dir = \Drupal::service('extension.list.module')->getPath('openy_txnm_blog_category') . '/config/optional';
   $config_importer = \Drupal::service('openy_upgrade_tool.importer');
   $config_importer->setDirectory($config_dir);
   $config_importer->importConfigs([
@@ -24,7 +24,7 @@ function openy_txnm_blog_category_update_8001() {
 function openy_txnm_blog_category_update_8002() {
   $config_importer = \Drupal::service('openy_upgrade_tool.param_updater');
   $config = \Drupal::service('extension.list.module')->getPath('openy_txnm_blog_category');
-  $config .= '/config/install/';
+  $config .= '/config/optional/';
   $config .= 'field.field.taxonomy_term.blog_category.field_taxonomy_content.yml';
   $config_importer->update(
     $config,
@@ -51,7 +51,7 @@ function openy_txnm_blog_category_update_8003() {
  * Update configs for Drupal Core upgrade.
  */
 function openy_txnm_blog_category_update_8004() {
-  $config_dir = \Drupal::service('extension.list.module')->getPath('openy_txnm_blog_category') . '/config/install/';
+  $config_dir = \Drupal::service('extension.list.module')->getPath('openy_txnm_blog_category') . '/config/optional/';
   $configs = [
     'core.entity_form_display.taxonomy_term.blog_category.default' => [
       'content',
@@ -74,7 +74,7 @@ function openy_txnm_blog_category_update_8005() {
   $config_name = 'field.field.taxonomy_term.blog_category.field_taxonomy_content';
   $config_importer = \Drupal::service('openy_upgrade_tool.param_updater');
   $config = \Drupal::service('extension.list.module')->getPath('openy_txnm_blog_category');
-  $config .= '/config/install/';
+  $config .= '/config/optional/';
   $config .= $config_name . '.yml';
   $config_importer->update(
     $config,

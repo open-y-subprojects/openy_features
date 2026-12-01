@@ -1,9 +1,6 @@
 openy_location_filter:
-  version: 1.0.0
+  version: 1.0.1
   js:
     js/location_filter.js: { minified: true }
   dependencies:
-    - core/jquery
-    - core/jquery.once
     - core/drupal
-    - core/drupalSettings

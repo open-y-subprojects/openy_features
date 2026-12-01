@@ -1,0 +1,46 @@
+field.storage_settings.video_embed_field:
+  type: mapping
+  label: 'Video Embed storage settings'
+
+field.field_settings.video_embed_field:
+  type: mapping
+  label: 'Video Embed field settings'
+  mapping:
+    allowed_providers:
+      type: sequence
+      label: 'Allowed providers'
+      sequence:
+        type: string
+
+field.value.video_embed_field:
+  type: mapping
+  label: 'Default value'
+  mapping:
+    value:
+      type: string
+      label: 'Video URL'
+
+field.widget.settings.video_embed_field_textfield:
+  type: mapping
+  label: 'Video Embed textfield widget settings'
+
+field.formatter.settings.video_embed_field_video:
+  type: mapping
+  label: 'Video Embed formatter settings'
+  mapping:
+    responsive:
+      type: boolean
+      label: 'Responsive'
+    width:
+      type: integer
+      label: 'Width'
+    height:
+      type: integer
+      label: 'Height'
+    autoplay:
+      type: boolean
+      label: 'Autoplay'
+
+media.source.video_embed_field:
+  type: media.source.field_aware
+  label: 'Video Embed Field media source configuration'

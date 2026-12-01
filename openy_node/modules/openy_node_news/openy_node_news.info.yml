@@ -26,3 +26,4 @@ dependencies:
   - openy_node:openy_node
   - openy_txnm_news_category:openy_txnm_news_category
   - openy_er:openy_er
+upgrade_tool_tracked: true

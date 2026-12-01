@@ -10,3 +10,4 @@ dependencies:
   - openy_block_date:openy_block_date
   - paragraphs:paragraphs
 version: 8.x-1.1
+upgrade_tool_tracked: true

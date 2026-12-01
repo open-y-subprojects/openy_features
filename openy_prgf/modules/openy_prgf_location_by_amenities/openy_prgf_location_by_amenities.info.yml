@@ -15,3 +15,4 @@ dependencies:
   - drupal:views
   - views_field_formatter:views_field_formatter
   - views_block_filter_block:views_block_filter_block
+upgrade_tool_tracked: true

@@ -10,3 +10,4 @@ dependencies:
   - openy_schedules:openy_schedules
   - paragraphs:paragraphs
   - plugin:plugin
+upgrade_tool_tracked: true

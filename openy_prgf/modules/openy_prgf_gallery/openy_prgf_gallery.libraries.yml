@@ -1,13 +1,15 @@
 gallery_alert:
-  version: 0.1
+  version: 0.3
   js:
     js/openy_prgf_gallery_alert.js: {}
   dependencies:
     - core/jquery
+    - core/drupal
 
 carnation.gallery_extras:
-  version: 1.x
+  version: 1.2
   js:
     js/openy_prgf_gallery.carnation.js: {}
   dependencies:
     - core/jquery
+    - core/drupal

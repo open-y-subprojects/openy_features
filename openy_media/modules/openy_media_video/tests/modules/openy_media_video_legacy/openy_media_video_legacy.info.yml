@@ -1,0 +1,7 @@
+name: 'Open Y Media Video legacy state'
+description: 'Test module: provides the field type and the media source that video_embed_field provided, to build the state of a site before openy_media_video_update_10002().'
+type: module
+package: Testing
+core_version_requirement: ^11 || ^12
+dependencies:
+  - drupal:media

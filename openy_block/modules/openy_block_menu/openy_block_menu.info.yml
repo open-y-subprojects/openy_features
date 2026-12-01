@@ -13,3 +13,4 @@ dependencies:
   - link_attributes:link_attributes
   - openy_txnm_color:openy_txnm_color
 core_incompatible: false
+upgrade_tool_tracked: true

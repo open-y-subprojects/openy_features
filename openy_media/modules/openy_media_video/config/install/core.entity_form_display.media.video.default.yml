@@ -10,7 +10,6 @@ dependencies:
     - media.type.video
   module:
     - path
-    - video_embed_field
 id: media.video.default
 targetEntityType: media
 bundle: video
@@ -40,9 +39,11 @@ content:
     type: entity_reference_hybrid_autocomplete
     region: content
   field_media_video_embed_field:
-    type: video_embed_field_textfield
+    type: oembed_textfield
     weight: 3
-    settings: {  }
+    settings:
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
     region: content
   langcode:

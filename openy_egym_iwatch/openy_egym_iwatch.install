@@ -8,6 +8,8 @@ use Drupal\media\Entity\Media;
 use Drupal\node\Entity\Node;
 use Drupal\node\NodeInterface;
 use Drupal\paragraphs\Entity\Paragraph;
+use Drupal\Component\Utility\DeprecationHelper;
+use Drupal\Core\Extension\ModuleWeight;
 use Drupal\Core\File\FileExists;
 
 /**
@@ -16,7 +18,12 @@ use Drupal\Core\File\FileExists;
  */
 
 function openy_egym_iwatch_install() {
-  module_set_weight('openy_egym_iwatch', 30);
+  DeprecationHelper::backwardsCompatibleCall(
+    \Drupal::VERSION,
+    '11.5.0',
+    fn() => \Drupal::service(ModuleWeight::class)->set('openy_egym_iwatch', 30),
+    fn() => module_set_weight('openy_egym_iwatch', 30),
+  );
 
   \Drupal::service('file_system')->mkdir('public://egym');
 

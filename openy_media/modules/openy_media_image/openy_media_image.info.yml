@@ -5,7 +5,6 @@ core_version_requirement: ^10 || ^11 || ^12
 version: 8.x-1.0
 package: 'Open Y'
 dependencies:
-  - blazy:blazy
   - drupal:field
   - drupal:file
   - drupal:image
@@ -22,3 +21,4 @@ dependencies:
   - openy_media:openy_media
   - openy_upgrade_tool:openy_upgrade_tool
 core_incompatible: false
+upgrade_tool_tracked: true

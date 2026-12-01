@@ -23,7 +23,7 @@ default_value:
       provider: null
       label_display: null
       views_label: ''
-      items_per_page: none
+      items_per_page: null
     plugin_configuration_schema_id: 'block.settings.views_block:listing_news_posts-block'
 default_value_callback: ''
 settings: {  }

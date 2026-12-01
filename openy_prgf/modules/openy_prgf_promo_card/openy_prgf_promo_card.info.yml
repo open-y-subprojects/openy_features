@@ -12,3 +12,4 @@ dependencies:
   - openy_prgf:openy_prgf
   - paragraphs:paragraphs
 core_incompatible: false
+upgrade_tool_tracked: true

@@ -5,16 +5,18 @@
  * Open Y Media Video module file.
  */
 
-use Drupal\openy_media_video\OpenyMediaVideoPreRender;
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\media\MediaInterface;
 
 /**
- * Implements hook_element_info_alter().
+ * Implements hook_ENTITY_TYPE_view_alter() for media entities.
+ *
+ * Keeps the frameborder attribute of the video iframe set to 1, as the
+ * pre-render callback on the former embed element did. The core oEmbed
+ * formatter styles the iframe without a border anyway.
  */
-function openy_media_video_element_info_alter(&$info) {
-  if (isset($info['video_embed_iframe'])) {
-    array_unshift(
-      $info['video_embed_iframe']['#pre_render'],
-      [OpenyMediaVideoPreRender::class, 'videoEmbedIframePrerender']
-    );
+function openy_media_video_media_view_alter(array &$build, MediaInterface $media, EntityViewDisplayInterface $display) {
+  if (($build['field_media_video_embed_field'][0]['#tag'] ?? NULL) === 'iframe') {
+    $build['field_media_video_embed_field'][0]['#attributes']['frameborder'] = 1;
   }
 }

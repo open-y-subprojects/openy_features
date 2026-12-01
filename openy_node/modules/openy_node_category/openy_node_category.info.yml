@@ -5,7 +5,6 @@ core_version_requirement: ^10 || ^11 || ^12
 package: Open Y
 version: 8.x-1.0
 dependencies:
-  - blazy:blazy
   - datalayer:datalayer
   - drupal:media_library
   - entity_clone:entity_clone
@@ -29,3 +28,4 @@ dependencies:
   - drupal:taxonomy
   - drupal:text
   - drupal:user
+upgrade_tool_tracked: true

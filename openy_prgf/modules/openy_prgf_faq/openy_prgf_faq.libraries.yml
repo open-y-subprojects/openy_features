@@ -1,10 +1,10 @@
 paragraph:
-  version: 1.x
+  version: 1.1
   css:
     theme:
       css/faq.css: {}
   js:
     js/paragraph.js: {}
   dependencies:
-    - core/jquery
+    - core/drupal
     - core/once

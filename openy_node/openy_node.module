@@ -53,6 +53,11 @@ function openy_node_form_system_site_information_settings_alter(&$form, FormStat
   /** @var Drupal\views\Entity\View $view */
   $view = \Drupal::entityTypeManager()->getStorage('view')->load('frontpage');
 
+  // Core 12 has no 'frontpage' view, so there is nothing to disable.
+  if (!$view) {
+    return;
+  }
+
   // Allow disabling or enabling default Drupal 'frontpage' Views configuration that .
   $form['front_page']['hide_node'] = [
     '#type' => "checkbox",
@@ -73,6 +78,9 @@ function openy_node_form_system_site_information_settings_alter(&$form, FormStat
 function openy_node_form_submit(array $form, FormStateInterface $form_state) {
   /** @var Drupal\views\Entity\View $view */
   $view = \Drupal::entityTypeManager()->getStorage('view')->load('frontpage');
+  if (!$view) {
+    return;
+  }
   if ($form_state->getValue('hide_node')) {
     $view->disable();
   }

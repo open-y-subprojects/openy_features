@@ -16,15 +16,15 @@
   Drupal.behaviors.carousel_pause = {
     attach: function (context, settings) {
 
-      $('.paragraph--type--gallery', context).hover(function(){
+      $('.paragraph--type--gallery', context).on('mouseenter', function(){
         $(this).find('.carousel').carousel('pause');
-      },function(){
+      }).on('mouseleave', function(){
         $(this).find('.carousel').carousel('cycle');
       });
 
-      $('.carousel .carousel-control').focus(function(){
+      $('.carousel .carousel-control').on('focus', function(){
         $(this).parent().carousel('pause');
-      }).blur(function() {
+      }).on('blur', function() {
         $(this).parent().carousel('cycle');
       });
 

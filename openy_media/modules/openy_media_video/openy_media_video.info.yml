@@ -16,6 +16,5 @@ dependencies:
   - embed:embed
   - entity_embed:entity_embed
   - openy_media:openy_media
-  - video_embed_field:video_embed_field
-  - video_embed_media:video_embed_media
 core_incompatible: false
+upgrade_tool_tracked: true
