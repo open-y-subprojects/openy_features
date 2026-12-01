@@ -9,3 +9,4 @@ dependencies:
   - openy_programs_search:openy_programs_search
   - paragraphs:paragraphs
   - plugin:plugin
+upgrade_tool_tracked: true

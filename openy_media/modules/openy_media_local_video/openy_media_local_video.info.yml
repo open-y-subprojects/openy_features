@@ -22,3 +22,4 @@ dependencies:
   - openy_media:openy_media
   - video:video
 core_incompatible: false
+upgrade_tool_tracked: true

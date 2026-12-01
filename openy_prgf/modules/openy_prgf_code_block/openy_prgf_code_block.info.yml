@@ -12,3 +12,4 @@ dependencies:
   - openy_code_block:openy_code_block
   - paragraphs:paragraphs
 version: 8.x-1.0
+upgrade_tool_tracked: true

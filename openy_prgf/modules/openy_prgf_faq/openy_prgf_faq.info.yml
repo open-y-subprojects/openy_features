@@ -11,3 +11,4 @@ dependencies:
   - paragraphs:paragraphs
   - drupal:text
   - drupal:views
+upgrade_tool_tracked: true

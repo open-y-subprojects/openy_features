@@ -24,3 +24,4 @@ dependencies:
   - paragraphs:paragraphs
   - drupal:text
 core_incompatible: false
+upgrade_tool_tracked: true

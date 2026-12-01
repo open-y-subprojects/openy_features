@@ -22,3 +22,4 @@ dependencies:
   # - rabbit_hole:rabbit_hole
   - drupal:text
   - drupal:user
+upgrade_tool_tracked: true

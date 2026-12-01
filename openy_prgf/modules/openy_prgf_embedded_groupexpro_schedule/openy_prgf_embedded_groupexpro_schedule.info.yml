@@ -10,3 +10,4 @@ dependencies:
   - openy_prgf:openy_prgf
   - paragraphs:paragraphs
   - plugin:plugin
+upgrade_tool_tracked: true

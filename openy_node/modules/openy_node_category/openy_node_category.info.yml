@@ -28,3 +28,4 @@ dependencies:
   - drupal:taxonomy
   - drupal:text
   - drupal:user
+upgrade_tool_tracked: true

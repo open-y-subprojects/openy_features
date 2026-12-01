@@ -23,3 +23,4 @@ dependencies:
   - drupal:text
   - drupal:user
   - drupal:views
+upgrade_tool_tracked: true

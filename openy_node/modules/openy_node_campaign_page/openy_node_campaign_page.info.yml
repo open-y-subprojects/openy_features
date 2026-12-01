@@ -20,3 +20,4 @@ dependencies:
   - scheduler:scheduler
   - drupal:user
 version: 8.x-1.0
+upgrade_tool_tracked: true

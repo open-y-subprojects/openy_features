@@ -17,3 +17,4 @@ dependencies:
   - paragraphs:paragraphs
   - drupal:text
   - openy_er:openy_er
+upgrade_tool_tracked: true

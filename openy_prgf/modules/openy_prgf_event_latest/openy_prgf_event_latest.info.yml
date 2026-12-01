@@ -17,3 +17,4 @@ dependencies:
   - verf:verf
   - drupal:views
   - views_infinite_scroll:views_infinite_scroll
+upgrade_tool_tracked: true

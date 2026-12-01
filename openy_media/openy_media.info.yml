@@ -14,3 +14,4 @@ dependencies:
   - drupal:media_library
   - openy_upgrade_tool:openy_upgrade_tool
 core_incompatible: false
+upgrade_tool_tracked: true

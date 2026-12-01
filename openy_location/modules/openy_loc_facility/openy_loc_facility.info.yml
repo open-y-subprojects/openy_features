@@ -28,3 +28,4 @@ dependencies:
   - drupal:telephone
   - drupal:user
   - openy_block_branch_amenities
+upgrade_tool_tracked: true

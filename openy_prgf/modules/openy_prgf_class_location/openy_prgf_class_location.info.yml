@@ -7,3 +7,4 @@ version: 8.x-1.0
 dependencies:
   - paragraphs:paragraphs
   - openy_location:openy_location
+upgrade_tool_tracked: true

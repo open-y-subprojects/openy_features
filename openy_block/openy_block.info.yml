@@ -8,3 +8,4 @@ dependencies:
   - drupal:block_content
   - drupal:field
   - drupal:text
+upgrade_tool_tracked: true

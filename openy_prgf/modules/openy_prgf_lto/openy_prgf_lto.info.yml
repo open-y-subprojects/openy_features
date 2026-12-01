@@ -12,3 +12,4 @@ dependencies:
   - link_attributes:link_attributes
   - paragraphs:paragraphs
 core_incompatible: false
+upgrade_tool_tracked: true

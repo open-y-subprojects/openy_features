@@ -14,3 +14,4 @@ dependencies:
   - openy_prgf:openy_prgf
   - options:options
   - paragraphs:paragraphs
+upgrade_tool_tracked: true

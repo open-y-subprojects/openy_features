@@ -9,3 +9,4 @@ dependencies:
   - drupal:field
   - openy_block:openy_block
   - drupal:text
+upgrade_tool_tracked: true

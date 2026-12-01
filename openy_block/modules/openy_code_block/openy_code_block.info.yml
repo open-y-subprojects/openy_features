@@ -12,3 +12,4 @@ dependencies:
   - drupal:language
   - drupal:text
 version: 8.x-1.0
+upgrade_tool_tracked: true

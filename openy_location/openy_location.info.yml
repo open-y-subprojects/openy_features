@@ -17,3 +17,4 @@ dependencies:
   - openy_er:openy_er
   - openy_field_custom_hours:openy_field_custom_hours
   - openy_field_holiday_hours:openy_field_holiday_hours
+upgrade_tool_tracked: true

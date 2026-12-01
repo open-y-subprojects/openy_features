@@ -10,3 +10,4 @@ dependencies:
   - paragraphs:paragraphs
   - plugin:plugin
   - openy_popups:openy_popups
+upgrade_tool_tracked: true

@@ -11,3 +11,4 @@ dependencies:
   - drupal:path
   - drupal:taxonomy
   - drupal:text
+upgrade_tool_tracked: true

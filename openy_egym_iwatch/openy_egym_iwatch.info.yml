@@ -17,7 +17,6 @@ dependencies:
   - drupal:field
   - focal_point:focal_point
   - drupal:image
-  #- jquery_colorpicker:jquery_colorpicker
   - drupal:link
   - drupal:media
   - openy_prgf_grid_content:openy_prgf_grid_content
@@ -28,3 +27,4 @@ dependencies:
   - paragraphs:paragraphs
   - drupal:text
 core_incompatible: false
+upgrade_tool_tracked: true

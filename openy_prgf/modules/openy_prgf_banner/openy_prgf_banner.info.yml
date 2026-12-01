@@ -23,3 +23,4 @@ dependencies:
   - openy_prgf_gallery:openy_prgf_gallery
   - paragraphs:paragraphs
 core_incompatible: false
+upgrade_tool_tracked: true

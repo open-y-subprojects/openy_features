@@ -13,3 +13,4 @@ dependencies:
   - entity_embed:entity_embed
   - token_filter:token_filter
   - drupal:media
+upgrade_tool_tracked: true

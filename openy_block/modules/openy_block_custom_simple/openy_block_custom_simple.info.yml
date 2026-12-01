@@ -16,3 +16,4 @@ dependencies:
   - openy_block:openy_block
   - openy_media_image:openy_media_image
 core_incompatible: false
+upgrade_tool_tracked: true

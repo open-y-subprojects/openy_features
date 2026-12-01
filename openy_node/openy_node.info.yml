@@ -20,3 +20,4 @@ dependencies:
   - simple_sitemap:simple_sitemap
   - drupal:diff
   - drupal:datetime_range
+upgrade_tool_tracked: true

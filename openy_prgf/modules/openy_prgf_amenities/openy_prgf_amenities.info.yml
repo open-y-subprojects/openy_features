@@ -17,3 +17,4 @@ dependencies:
   - drupal:user
   - drupal:views
   - views_field_formatter:views_field_formatter
+upgrade_tool_tracked: true

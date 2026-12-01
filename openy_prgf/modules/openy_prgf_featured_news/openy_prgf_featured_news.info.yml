@@ -10,3 +10,4 @@ dependencies:
   - openy_node_news:openy_node_news
   - openy_prgf:openy_prgf
   - paragraphs:paragraphs
+upgrade_tool_tracked: true
