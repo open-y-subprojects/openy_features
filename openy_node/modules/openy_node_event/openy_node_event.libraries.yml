@@ -14,3 +14,6 @@ event_custom:
   version: 1.0
   js:
     js/openy_node_event.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
