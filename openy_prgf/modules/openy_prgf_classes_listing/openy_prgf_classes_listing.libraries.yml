@@ -7,3 +7,4 @@ openy_classes_listing:
     - core/jquery.history
     - core/drupal
     - core/drupalSettings
+    - core/once
