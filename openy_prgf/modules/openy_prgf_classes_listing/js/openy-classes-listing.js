@@ -82,8 +82,8 @@
 
   Drupal.behaviors.openy_prgf_class_listing_removeUnneededAria = {
     attach: function (context, settings) {
-      $('.activity-group-slider .slick-slide', context).once().each(function () {
-        $(this).removeAttr('role');
+      once('openy-prgf-class-listing-aria', '.activity-group-slider .slick-slide', context).forEach(function (slide) {
+        slide.removeAttribute('role');
       });
     }
   };
